@@ -5,43 +5,43 @@ using ToolHireSystem;
 
 namespace ToolHireSystem.Tests
 {
-    public class FrmRemoveSupplyTests
+    public class FrmRemoveSuppTests
     {
         [Fact]
         public void Constructor_InitializesForm()
         {
             // Arrange & Act
-            var form = new FrmRemoveSupply();
+            var form = new FrmRemoveSupp();
 
             // Assert
             Assert.NotNull(form);
         }
 
         [Fact]
-        public void FrmRemoveSupply_IsForm()
+        public void FrmRemoveSupp_IsForm()
         {
             // Arrange
-            var form = new FrmRemoveSupply();
+            var form = new FrmRemoveSupp();
 
             // Act & Assert
             Assert.IsAssignableFrom<Form>(form);
         }
 
         [Fact]
-        public void FrmRemoveSupply_IsPublicClass()
+        public void FrmRemoveSupp_IsPublicClass()
         {
             // Arrange
-            var type = typeof(FrmRemoveSupply);
+            var type = typeof(FrmRemoveSupp);
 
             // Act & Assert
             Assert.True(type.IsPublic);
         }
 
         [Fact]
-        public void FrmRemoveSupply_InheritsFromForm()
+        public void FrmRemoveSupp_InheritsFromForm()
         {
             // Arrange
-            var type = typeof(FrmRemoveSupply);
+            var type = typeof(FrmRemoveSupp);
 
             // Act
             var baseType = type.BaseType;
@@ -51,10 +51,10 @@ namespace ToolHireSystem.Tests
         }
 
         [Fact]
-        public void FrmRemoveSupply_HasDefaultConstructor()
+        public void FrmRemoveSupp_HasDefaultConstructor()
         {
             // Arrange
-            var type = typeof(FrmRemoveSupply);
+            var type = typeof(FrmRemoveSupp);
 
             // Act
             var constructor = type.GetConstructor(Type.EmptyTypes);
@@ -64,10 +64,10 @@ namespace ToolHireSystem.Tests
         }
 
         [Fact]
-        public void FrmRemoveSupply_IsInCorrectNamespace()
+        public void FrmRemoveSupp_IsInCorrectNamespace()
         {
             // Arrange
-            var type = typeof(FrmRemoveSupply);
+            var type = typeof(FrmRemoveSupp);
 
             // Act
             string namespaceName = type.Namespace;
@@ -80,21 +80,21 @@ namespace ToolHireSystem.Tests
         public void Constructor_DoesNotThrowException()
         {
             // Arrange & Act
-            Exception exception = Record.Exception(() => new FrmRemoveSupply());
+            Exception exception = Record.Exception(() => new FrmRemoveSupp());
 
             // Assert
             Assert.Null(exception);
         }
 
         [Fact]
-        public void FrmRemoveSupply_CanBeInstantiated()
+        public void FrmRemoveSupp_CanBeInstantiated()
         {
             // Arrange & Act
-            var form = new FrmRemoveSupply();
+            var form = new FrmRemoveSupp();
 
             // Assert
             Assert.NotNull(form);
-            Assert.IsType<FrmRemoveSupply>(form);
+            Assert.IsType<FrmRemoveSupp>(form);
         }
     }
 }

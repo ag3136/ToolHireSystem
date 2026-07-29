@@ -1,11 +1,11 @@
-﻿using Microsoft.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using System;
 
 
 namespace ToolHireSystem
 {
 
-    class User
+    public class User
     {
         private string userName;
         private string passWord;
@@ -22,6 +22,12 @@ namespace ToolHireSystem
             SetUsername(userName);
             SetPassword(passWord);
             auth = 0;
+        }
+        public User(int userId, string userName, string passWord, string authLevel)
+        {
+            SetUsername(userName);
+            SetPassword(passWord);
+            auth = string.IsNullOrEmpty(authLevel) ? 0 : int.Parse(authLevel);
         }
         public void SetUsername(string username)
         {

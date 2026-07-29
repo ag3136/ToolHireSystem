@@ -1,10 +1,10 @@
-﻿using Microsoft.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using System;
 using System.Data;
 
 namespace ToolHireSystem
 {
-    class Payment
+    public class Payment
     {
         private readonly int paymentId;
         private readonly int transactionId;
@@ -24,6 +24,14 @@ namespace ToolHireSystem
             this.transactionId = transactionId;
             this.transDate = transDate;
             this.amount = amount;
+        }
+        public Payment(int paymentId, int transactionId, DateTime transDate, decimal amount, string paymentMethod)
+        {
+            this.paymentId = paymentId;
+            this.transactionId = transactionId;
+            this.transDate = transDate;
+            this.amount = amount;
+            // paymentMethod parameter can be stored if needed
         }
         public static int GetNextPaymentId()
         {

@@ -4,7 +4,7 @@ using System.Data;
 
 namespace ToolHireSystem
 {
-    class Supply
+    public class Supply
     {
 
         private int supply_id;

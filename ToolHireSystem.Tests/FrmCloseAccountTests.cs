@@ -5,43 +5,43 @@ using ToolHireSystem;
 
 namespace ToolHireSystem.Tests
 {
-    public class FrmCloseAccountTests
+    public class FrmCloseAccTests
     {
         [Fact]
         public void Constructor_InitializesForm()
         {
             // Arrange & Act
-            var form = new FrmCloseAccount();
+            var form = new FrmCloseAcc();
 
             // Assert
             Assert.NotNull(form);
         }
 
         [Fact]
-        public void FrmCloseAccount_IsForm()
+        public void FrmCloseAcc_IsForm()
         {
             // Arrange
-            var form = new FrmCloseAccount();
+            var form = new FrmCloseAcc();
 
             // Act & Assert
             Assert.IsAssignableFrom<Form>(form);
         }
 
         [Fact]
-        public void FrmCloseAccount_IsPublicClass()
+        public void FrmCloseAcc_IsPublicClass()
         {
             // Arrange
-            var type = typeof(FrmCloseAccount);
+            var type = typeof(FrmCloseAcc);
 
             // Act & Assert
             Assert.True(type.IsPublic);
         }
 
         [Fact]
-        public void FrmCloseAccount_InheritsFromForm()
+        public void FrmCloseAcc_InheritsFromForm()
         {
             // Arrange
-            var type = typeof(FrmCloseAccount);
+            var type = typeof(FrmCloseAcc);
 
             // Act
             var baseType = type.BaseType;
@@ -51,10 +51,10 @@ namespace ToolHireSystem.Tests
         }
 
         [Fact]
-        public void FrmCloseAccount_HasDefaultConstructor()
+        public void FrmCloseAcc_HasDefaultConstructor()
         {
             // Arrange
-            var type = typeof(FrmCloseAccount);
+            var type = typeof(FrmCloseAcc);
 
             // Act
             var constructor = type.GetConstructor(Type.EmptyTypes);
@@ -64,10 +64,10 @@ namespace ToolHireSystem.Tests
         }
 
         [Fact]
-        public void FrmCloseAccount_IsInCorrectNamespace()
+        public void FrmCloseAcc_IsInCorrectNamespace()
         {
             // Arrange
-            var type = typeof(FrmCloseAccount);
+            var type = typeof(FrmCloseAcc);
 
             // Act
             string namespaceName = type.Namespace;
@@ -80,21 +80,21 @@ namespace ToolHireSystem.Tests
         public void Constructor_DoesNotThrowException()
         {
             // Arrange & Act
-            Exception exception = Record.Exception(() => new FrmCloseAccount());
+            Exception exception = Record.Exception(() => new FrmCloseAcc());
 
             // Assert
             Assert.Null(exception);
         }
 
         [Fact]
-        public void FrmCloseAccount_CanBeInstantiated()
+        public void FrmCloseAcc_CanBeInstantiated()
         {
             // Arrange & Act
-            var form = new FrmCloseAccount();
+            var form = new FrmCloseAcc();
 
             // Assert
             Assert.NotNull(form);
-            Assert.IsType<FrmCloseAccount>(form);
+            Assert.IsType<FrmCloseAcc>(form);
         }
     }
 }

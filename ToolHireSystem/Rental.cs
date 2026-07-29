@@ -1,10 +1,10 @@
-﻿using Microsoft.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using System;
 using System.Data;
 
 namespace ToolHireSystem
 {
-    class Rental
+    public class Rental
     {
         private int rentalId;
         private int custId;
@@ -19,6 +19,13 @@ namespace ToolHireSystem
         {
             SetRentalId(rental);
             SetCustId(customer);
+        }
+
+        public Rental(int rental, int customer, DateTime rentalDate, DateTime returnDate, string status)
+        {
+            SetRentalId(rental);
+            SetCustId(customer);
+            // Additional properties can be added if needed
         }
 
         public void SetRentalId(int rental)

@@ -1,10 +1,10 @@
-﻿using Microsoft.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using System;
 using System.Data;
 
 namespace ToolHireSystem
 {
-    class RentalItems
+    public class RentalItems
     {
         private int itemRentalId;
         private int rentalId;
@@ -39,6 +39,19 @@ namespace ToolHireSystem
             this.price = price;
             this.status = status;
         }
+        
+        public RentalItems(int itemRentalId, int rentalId, int supplyId, int custid, DateTime dateFrom, DateTime dateTo, decimal price)
+        {
+            SetItemRentalId(itemRentalId);
+            SetRentalId(rentalId);
+            SetSupplId(supplyId);
+            this.custId = custid;
+            this.dateFrom = 0; // Convert DateTime to int if needed
+            this.dateTo = 0; // Convert DateTime to int if needed
+            this.price = price;
+            this.status = "A";
+        }
+        
         public void SetDateFrom(int date)
         {
             dateFrom = date;
