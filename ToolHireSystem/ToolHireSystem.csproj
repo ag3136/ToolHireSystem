@@ -9,10 +9,11 @@
 
 		<RootNamespace>WeldSys</RootNamespace>
 		<AssemblyName>WeldSys</AssemblyName>
+		<StartupObject>ToolHireSystem.Program</StartupObject>
 
 	</PropertyGroup>
 	<ItemGroup>
-		<PackageReference Include="Azure.Core" Version="1.35.0" />
+		<PackageReference Include="Azure.Core" Version="1.36.0" />
 		<PackageReference Include="Azure.Identity" Version="1.10.4" />
 		<PackageReference Include="EntityFramework" Version="6.4.4" />
 		<PackageReference Include="Maikebing.System.Windows.Forms.DataVisualization" Version="5.0.1" />
@@ -133,6 +134,9 @@
 			<DependentUpon>FrmCloseAccount.cs</DependentUpon>
 		</EmbeddedResource>
 		<EmbeddedResource Update="FrmMainMenu.resx">
+			<DependentUpon>FrmMainMenu.cs</DependentUpon>
+		</EmbeddedResource>
+		<EmbeddedResource Update="FrmOpenAcc.resx">
 			<DependentUpon>FrmOpenAcc.cs</DependentUpon>
 		</EmbeddedResource>
 		<EmbeddedResource Update="FrmRentalPayment.resx">
