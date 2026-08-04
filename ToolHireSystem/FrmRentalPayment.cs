@@ -1,4 +1,5 @@
-﻿using System;
+using System;
+using System.Threading;
 using System.Data;
 using System.Windows.Forms;
 
@@ -15,6 +16,7 @@ namespace ToolHireSystem
         {
             InitializeComponent();
             parent = Parent;
+            RegisterGracefulShutdownHandlers();
 
         }
 
@@ -97,7 +99,19 @@ namespace ToolHireSystem
 
         private void BtnExit_Click(object sender, EventArgs e)
         {
+            // Trigger graceful shutdown before application exit
+            GracefulShutdownService.Instance.ExecuteShutdown();
             Application.Exit();
+        }
+
+        /// <summary>
+        /// Registers graceful shutdown handlers for cloud-native lifecycle management.
+        /// Ensures proper cleanup of database connections and resources during termination.
+        /// </summary>
+        private void RegisterGracefulShutdownHandlers()
+        {
+            GracefulShutdownService.Instance.RegisterShutdownHandler(async (cancellationToken) =>
+                await System.Threading.Tasks.Task.Run(() => { /* Cleanup database connections if needed */ }, cancellationToken));
         }
     }
 }

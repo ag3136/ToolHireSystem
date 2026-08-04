@@ -1,150 +1,98 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
 		<OutputType>WinExe</OutputType>
 		<TargetFramework>net6.0-windows</TargetFramework>
 		<UseWindowsForms>true</UseWindowsForms>
 		<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-
 		<RootNamespace>WeldSys</RootNamespace>
-		<AssemblyName>WeldSys</AssemblyName>
-
 	</PropertyGroup>
+
 	<ItemGroup>
-		<PackageReference Include="Azure.Core">
-			<Version>1.16.0</Version>
-		</PackageReference>
-		<PackageReference Include="Azure.Identity">
-			<Version>1.4.0</Version>
-		</PackageReference>
-		<PackageReference Include="EntityFramework">
-			<Version>6.4.4</Version>
-		</PackageReference>
+		<!-- AWS SDK packages for cloud-native services -->
+		<PackageReference Include="AWSSDK.Core" Version="3.7.0" />
+		<PackageReference Include="AWSSDK.SecretsManager" Version="3.7.2.0" />
+		<!-- AWS S3 SDK for Transfer Acceleration - replaces legacy FTP protocol -->
+		<PackageReference Include="AWSSDK.S3" Version="3.7.9" />
+		
+		<!-- JSON processing -->
+		<PackageReference Include="Newtonsoft.Json" Version="13.0.1" />
+		
+		<!-- Azure Identity (if needed for hybrid scenarios) -->
+		<PackageReference Include="Azure.Identity" Version="1.4.0" />
+		
+		<!-- Entity Framework -->
+		<PackageReference Include="EntityFramework" Version="6.4.4" />
+		
+		<!-- Windows Forms Data Visualization -->
 		<PackageReference Include="Maikebing.System.Windows.Forms.DataVisualization" Version="5.0.1" />
-		<PackageReference Include="Microsoft.Bcl.AsyncInterfaces">
-			<Version>5.0.0</Version>
-		</PackageReference>
+		
+		<!-- Microsoft packages -->
+		<PackageReference Include="Microsoft.Bcl.AsyncInterfaces" Version="5.0.0" />
 		<PackageReference Include="Microsoft.Data.SqlClient" Version="3.0.0" />
-		<PackageReference Include="Microsoft.Identity.Client">
-			<Version>4.35.0</Version>
-		</PackageReference>
-		<PackageReference Include="Microsoft.Identity.Client.Extensions.Msal">
-			<Version>2.18.8</Version>
-		</PackageReference>
-		<PackageReference Include="Microsoft.IdentityModel.JsonWebTokens">
-			<Version>6.12.0</Version>
-		</PackageReference>
-		<PackageReference Include="Microsoft.IdentityModel.Logging">
-			<Version>6.12.0</Version>
-		</PackageReference>
-		<PackageReference Include="Microsoft.IdentityModel.Protocols">
-			<Version>6.12.0</Version>
-		</PackageReference>
-		<PackageReference Include="Microsoft.IdentityModel.Protocols.OpenIdConnect">
-			<Version>6.12.0</Version>
-		</PackageReference>
-		<PackageReference Include="Microsoft.IdentityModel.Tokens">
-			<Version>6.12.0</Version>
-		</PackageReference>
-		<PackageReference Include="System.Buffers">
-			<Version>4.5.1</Version>
-		</PackageReference>
-		<PackageReference Include="System.Configuration.ConfigurationManager">
-			<Version>5.0.0</Version>
-		</PackageReference>
-		<PackageReference Include="System.Diagnostics.DiagnosticSource">
-			<Version>5.0.1</Version>
-		</PackageReference>
-		<PackageReference Include="System.IdentityModel.Tokens.Jwt">
-			<Version>6.12.0</Version>
-		</PackageReference>
-		<PackageReference Include="System.Memory">
-			<Version>4.5.4</Version>
-		</PackageReference>
-		<PackageReference Include="System.Numerics.Vectors">
-			<Version>4.5.0</Version>
-		</PackageReference>
-		<PackageReference Include="System.Runtime.CompilerServices.Unsafe">
-			<Version>5.0.0</Version>
-		</PackageReference>
-		<PackageReference Include="System.Security.AccessControl">
-			<Version>5.0.0</Version>
-		</PackageReference>
-		<PackageReference Include="System.Security.Cryptography.ProtectedData">
-			<Version>5.0.0</Version>
-		</PackageReference>
-		<PackageReference Include="System.Security.Permissions">
-			<Version>5.0.0</Version>
-		</PackageReference>
-		<PackageReference Include="System.Security.Principal.Windows">
-			<Version>5.0.0</Version>
-		</PackageReference>
-		<PackageReference Include="System.Text.Encodings.Web">
-			<Version>5.0.1</Version>
-		</PackageReference>
-		<PackageReference Include="System.Text.Json">
-			<Version>5.0.2</Version>
-		</PackageReference>
-		<PackageReference Include="System.Threading.Tasks.Extensions">
-			<Version>4.5.4</Version>
-		</PackageReference>
-		<PackageReference Include="System.ValueTuple">
-			<Version>4.5.0</Version>
-		</PackageReference>
+		<PackageReference Include="Microsoft.Identity.Client" Version="4.35.0" />
+		<PackageReference Include="Microsoft.Identity.Client.Extensions.Msal" Version="2.18.8" />
+		<PackageReference Include="Microsoft.IdentityModel.JsonWebTokens" Version="6.12.0" />
+		<PackageReference Include="Microsoft.IdentityModel.Logging" Version="6.12.0" />
+		<PackageReference Include="Microsoft.IdentityModel.Protocols" Version="6.12.0" />
+		<PackageReference Include="Microsoft.IdentityModel.Protocols.OpenIdConnect" Version="6.12.0" />
+		<PackageReference Include="Microsoft.IdentityModel.Tokens" Version="6.12.0" />
+		
+		<!-- System packages -->
+		<PackageReference Include="System.Buffers" Version="4.5.1" />
+		<PackageReference Include="System.Configuration.ConfigurationManager" Version="5.0.0" />
+		<PackageReference Include="System.Diagnostics.DiagnosticSource" Version="5.0.1" />
+		<PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="6.12.0" />
+		<PackageReference Include="System.Memory" Version="4.5.4" />
+		<PackageReference Include="System.Numerics.Vectors" Version="4.5.0" />
+		<PackageReference Include="System.Runtime.CompilerServices.Unsafe" Version="5.0.0" />
+		<PackageReference Include="System.Security.AccessControl" Version="5.0.0" />
+		<PackageReference Include="System.Security.Cryptography.ProtectedData" Version="5.0.0" />
+		<PackageReference Include="System.Security.Permissions" Version="5.0.0" />
+		<PackageReference Include="System.Security.Principal.Windows" Version="5.0.0" />
+		<PackageReference Include="System.Text.Encodings.Web" Version="5.0.1" />
+		<PackageReference Include="System.Text.Json" Version="5.0.2" />
+		<PackageReference Include="System.Threading.Tasks.Extensions" Version="4.5.4" />
+		<PackageReference Include="System.ValueTuple" Version="4.5.0" />
 	</ItemGroup>
-	<ItemGroup>
-		<Compile Update="Customer.cs" />
-		<Compile Update="DBConnect.cs" />
-		<Compile Update="FrmAddSupply.cs">
-			
-		</Compile>
+		<Compile Update="GracefulShutdownService.cs" />
 		<Compile Update="FrmAddSupply.Designer.cs">
 			<DependentUpon>FrmAddSupply.cs</DependentUpon>
 		</Compile>
-		<Compile Update="FrmTypeAnalysis.cs">
-			
-		</Compile>
+		<Compile Update="FrmTypeAnalysis.cs" />
 		<Compile Update="FrmTypeAnalysis.Designer.cs">
 			<DependentUpon>FrmTypeAnalysis.cs</DependentUpon>
 		</Compile>
-		<Compile Update="FrmCloseAccount.cs">
-			
-		</Compile>
+		<Compile Update="FrmCloseAccount.cs" />
 		<Compile Update="FrmCloseAccount.Designer.cs">
 			<DependentUpon>FrmCloseAccount.cs</DependentUpon>
 		</Compile>
-		<Compile Update="FrmMainMenu.cs">
-		</Compile>
+		<Compile Update="FrmMainMenu.cs" />
 		<Compile Update="FrmMainMenu.Designer.cs">
 			<DependentUpon>FrmMainMenu.cs</DependentUpon>
 		</Compile>
-		<Compile Update="FrmOpenAcc.cs">
-		</Compile>
+		<Compile Update="FrmOpenAcc.cs" />
 		<Compile Update="FrmOpenAcc.Designer.cs">
 			<DependentUpon>FrmOpenAcc.cs</DependentUpon>
 		</Compile>
-		<Compile Update="FrmProcessRental.cs">
-		</Compile>
+		<Compile Update="FrmProcessRental.cs" />
 		<Compile Update="FrmProcessRental.Designer.cs">
 			<DependentUpon>FrmProcessRental.cs</DependentUpon>
 		</Compile>
-		<Compile Update="FrmRentalPayment.cs">
-		</Compile>
+		<Compile Update="FrmRentalPayment.cs" />
 		<Compile Update="FrmRentalPayment.Designer.cs">
 			<DependentUpon>FrmRentalPayment.cs</DependentUpon>
 		</Compile>
-		<Compile Update="FrmReturnRental.cs">
-		</Compile>
+		<Compile Update="FrmReturnRental.cs" />
 		<Compile Update="FrmReturnRental.Designer.cs">
 			<DependentUpon>FrmReturnRental.cs</DependentUpon>
 		</Compile>
-		<Compile Update="FrmRevenueAnalysis.cs">
-		</Compile>
+		<Compile Update="FrmRevenueAnalysis.cs" />
 		<Compile Update="FrmRevenueAnalysis.Designer.cs">
 			<DependentUpon>FrmRevenueAnalysis.cs</DependentUpon>
 		</Compile>
-		<Compile Update="FrmUpdateAcc.cs">
-		</Compile>
+		<Compile Update="FrmUpdateAcc.cs" />
 		<Compile Update="FrmUpdateAcc.Designer.cs">
 			<DependentUpon>FrmUpdateAcc.cs</DependentUpon>
 		</Compile>
@@ -152,16 +100,14 @@
 		<Compile Update="Payment.cs" />
 		<Compile Update="Program.cs" />
 		<Compile Update="Properties\AssemblyInfo.cs" />
-		<Compile Update="FrmRemoveSupply.cs">
-		</Compile>
+		<Compile Update="FrmRemoveSupply.cs" />
 		<Compile Update="FrmRemoveSupply.Designer.cs">
 			<DependentUpon>FrmRemoveSupply.cs</DependentUpon>
 		</Compile>
 		<Compile Update="Rental.cs" />
 		<Compile Update="RentalItems.cs" />
 		<Compile Update="Supply.cs" />
-		<Compile Update="FrmUpdateSupply.cs">
-		</Compile>
+		<Compile Update="FrmUpdateSupply.cs" />
 		<Compile Update="FrmUpdateSupply.Designer.cs">
 			<DependentUpon>FrmUpdateSupply.cs</DependentUpon>
 		</Compile>
@@ -222,7 +168,9 @@
 		</None>
 		<None Update="WeldSys_TemporaryKey.pfx" />
 	</ItemGroup>
+
 	<ItemGroup>
 		<None Update="App.config" />
 	</ItemGroup>
+
 </Project>
